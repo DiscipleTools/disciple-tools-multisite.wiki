@@ -34,21 +34,26 @@ Export the subsite specific tables
         Extract the users
         mysqldump [DB_NAME] wp_users --lock-all-tables --where "ID in (SELECT user_id from wp_usermeta um where um.meta_key = 'wp_15_capabilities' )" >> dump.sql
 
-        Extract the usermeta
-        mysqldump [DB_NAME] wp_usermeta --lock-all-tables --where "user_id in (SELECT user_id from wp_usermeta um where um.meta_key = 'wp_15_capabilities' ) AND meta_key LIKE 'wp_15_%'" >> dump.sql
-    Replace domain names
+Extract the usermeta
+```mysqldump [DB_NAME] wp_usermeta --lock-all-tables --where "user_id in (SELECT user_id from wp_usermeta um where um.meta_key = 'wp_15_capabilities' ) AND meta_key LIKE 'wp_15_%'" >> dump.sql```
 
-    Ex domain: disciple.tools -> dtorg.local
-    sed -i -e 's|https://disciple\.tools|http://dtorg.local|g' -e 's|disciple\.tools|dtorg.local|g' dump.sql
-    Prepare the sql
+Replace domain names
 
-    We are going to import this sql file into the database creating new temporary tables starting with `dt_tmp_migration`
+Ex domain: disciple.tools -> dtorg.local
+```sed -i -e 's|https://disciple\.tools|http://dtorg.local|g' -e 's|disciple\.tools|dtorg.local|g' dump.sql```
+    
+Prepare the sql.
 
-    So we want to replace `wp_` (or your prefix) with `dt_tmp_migration`
-    sed -i -e 's|wp_|dt_tmp_migration_|g' dump.sql
-    Import the sql
+We are going to import this sql file into the database creating new temporary tables starting with `dt_tmp_migration`
 
-    Backup your database
+So we want to replace `wp_` (or your prefix) with `dt_tmp_migration`
+```sed -i -e 's|wp_|dt_tmp_migration_|g' dump.sql```
+    
+Import the sql
 
-    Now on the server you want to import dump.sql into the database:
-    mysql [DB_NAME] < dump.sql Delete the dump.sql file so it is not laying around.
+Backup your database
+
+Now on the server you want to import dump.sql into the database:
+```mysql [DB_NAME] < dump.sql``` 
+
+Delete the dump.sql file so it is not laying around.
