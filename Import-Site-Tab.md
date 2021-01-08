@@ -1,5 +1,7 @@
 ![screenshot](https://raw.githubusercontent.com/DiscipleTools/disciple-tools-multisite/master/includes/admin/screenshots/screenshot-import-subsite.png)
 
+# Instructions for Migrating to the Multisite Disciple Tools system
+
 Because importing users into a new multisite changes the user ids we need a custom strategy to update ids while importing the data
 
 This strategy has you import the data into temporary tables so can replace the ids before copying to their final destination.
