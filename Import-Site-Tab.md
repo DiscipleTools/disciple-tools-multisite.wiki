@@ -11,23 +11,25 @@ This strategy has you import the data into temporary tables so can replace the i
 
 ---
 
-        To export from a single site:
+### To export from a single site:
 
-        mysqldump [DB_NAME] > dump.sql
-        Replace [DB_NAME] with the name of your database. Ex: local
-        To export from a multiste:
+```mysqldump [DB_NAME] > dump.sql```
 
-        Let's import a subsite with id 15 and database prefix wp_ from a multisite.
+Replace [DB_NAME] with the name of your database. Ex: local
 
-        Export your sql file from you old site:
+### To export from a multiste:
 
-        We'll only extract the users and usermeta that belong to the subsite.
+Let's import a subsite with id 15 and database prefix `wp_` from a multisite.
 
-        Replace 15 with the id of your existing subsite
-        Replace "wp_" if you instances uses another prefix
+Export your sql file from you old site:
 
-        Export the subsite specific tables
-        mysqldump [DB_NAME] $(mysql -D [DB_NAME] -Bse "show tables like 'wp\_15\_%'") > dump.sql
+We'll only extract the users and usermeta that belong to the subsite.
+
+Replace 15 with the id of your existing subsite
+Replace "wp_" if you instances uses another prefix
+
+Export the subsite specific tables
+```mysqldump [DB_NAME] $(mysql -D [DB_NAME] -Bse "show tables like 'wp\_15\_%'") > dump.sql```
 
         Extract the users
         mysqldump [DB_NAME] wp_users --lock-all-tables --where "ID in (SELECT user_id from wp_usermeta um where um.meta_key = 'wp_15_capabilities' )" >> dump.sql
