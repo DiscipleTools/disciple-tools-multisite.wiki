@@ -9,4 +9,16 @@ helpful Disciple Tools specific administrative tools.
 
 > "WordPress Multisite is best used when you’re creating a network of sites sharing similar functionality. Ideally, this similar functionality has been added through plugins, custom applications, or specific server configurations." (For example, installing 100 Disciple Tools Themes onto one server)
 
+## Network Admin Tabs
+
+1. Overview
+
+1. Import Subsite
+
+1. Mapbox Keys
+
+1. Network Dashboard Plugin (requires Network Dashboard Plugin installed)
+
+1. Movement Maps & Stats Plugin (requires Movement Maps & Stats Plugin installed)
+
 
