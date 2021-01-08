@@ -6,7 +6,10 @@ Because importing users into a new multisite changes the user ids we need a cust
 
 This strategy has you import the data into temporary tables so can replace the ids before copying to their final destination.
 
-Stage 1 is exporting and importing the database. Stage 2 is running the migration
+- Stage 1 is exporting and importing the database. 
+- Stage 2 is running the migration
+
+---
 
         To export from a single site:
 
