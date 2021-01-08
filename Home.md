@@ -3,7 +3,7 @@
 # Disciple Tools Multisite
 
 This plugin is highly recommended for administrators running a multisite Wordpress / Disciple Tools installation. It adds
-helpful Disciple Tools specific administrative tools.
+helpful Disciple Tools specific administrative tools to the network admin area.
 
 ![screenshot](https://raw.githubusercontent.com/DiscipleTools/disciple-tools-multisite/master/includes/admin/screenshots/screenshot-admin.png)
 
@@ -13,13 +13,13 @@ helpful Disciple Tools specific administrative tools.
 
 
 
-## Network Admin Tabs
+# Network Admin Tabs
 
-1. Overview
+1. [Overview](overview-tab)
 
-1. Import Subsite
+1. [Import Subsite](import-site-tab)
 
-1. Mapbox Keys
+1. [Mapbox Keys](mapbox-key-tab)
 
 1. Network Dashboard Plugin (requires Network Dashboard Plugin installed)
 
