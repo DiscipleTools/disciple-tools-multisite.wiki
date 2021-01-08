@@ -19,22 +19,25 @@ Replace [DB_NAME] with the name of your database. Ex: local
 
 ### To export from a multiste:
 
-Let's import a subsite with id 15 and database prefix `wp_` from a multisite.
+Let's import a subsite with id 15 and database prefix ``wp_`` from a multisite.
 
 Export your sql file from you old site:
 
 We'll only extract the users and usermeta that belong to the subsite.
 
-Replace 15 with the id of your existing subsite
+Replace 15 with the id of your existing subsite. 
 Replace "wp_" if you instances uses another prefix
 
 Export the subsite specific tables
+
 ```mysqldump [DB_NAME] $(mysql -D [DB_NAME] -Bse "show tables like 'wp\_15\_%'") > dump.sql```
 
-        Extract the users
-        mysqldump [DB_NAME] wp_users --lock-all-tables --where "ID in (SELECT user_id from wp_usermeta um where um.meta_key = 'wp_15_capabilities' )" >> dump.sql
+Extract the users
+
+```mysqldump [DB_NAME] wp_users --lock-all-tables --where "ID in (SELECT user_id from wp_usermeta um where um.meta_key = 'wp_15_capabilities' )" >> dump.sql```
 
 Extract the usermeta
+
 ```mysqldump [DB_NAME] wp_usermeta --lock-all-tables --where "user_id in (SELECT user_id from wp_usermeta um where um.meta_key = 'wp_15_capabilities' ) AND meta_key LIKE 'wp_15_%'" >> dump.sql```
 
 Replace domain names
