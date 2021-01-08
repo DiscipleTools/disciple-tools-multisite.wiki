@@ -60,3 +60,5 @@ Now on the server you want to import dump.sql into the database:
 ```mysql [DB_NAME] < dump.sql``` 
 
 Delete the dump.sql file so it is not laying around.
+
+## User the Site Naming and Site ID Substitution Tools with the Prepared SQL
