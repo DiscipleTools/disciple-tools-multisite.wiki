@@ -21,8 +21,8 @@ helpful Disciple Tools specific administrative tools to the network admin area.
 
 1. [Mapbox Keys](mapbox-key-tab)
 
-1. Network Dashboard Plugin (requires Network Dashboard Plugin installed)
+1. [Network Dashboard Plugin](Network-Dashboard-Plugin) (requires Network Dashboard Plugin installed)
 
-1. Movement Maps & Stats Plugin (requires Movement Maps & Stats Plugin installed)
+1. [Movement Maps & Stats Plugin](Movement-Maps-Stats-Plugin) (requires Movement Maps & Stats Plugin installed)
 
 
