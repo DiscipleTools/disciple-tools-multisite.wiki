@@ -25,6 +25,7 @@ helpful Disciple Tools specific administrative tools to the network admin area.
 
 1. [Movement Maps & Stats Plugin](Movement-Maps-and-Stats-Tab) (requires Movement Maps & Stats Plugin installed)
 
+---
 
 # Video Walk-through
 
